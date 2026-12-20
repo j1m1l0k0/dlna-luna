@@ -1,0 +1,13 @@
+# Build artifacts
+/target
+
+# Downloaded FFmpeg/FFprobe tools and portable-mode runtime files
+/bin
+/tools
+/config.toml
+/logs
+
+# Local library database and logs
+*.db
+*.sqlite
+*.log

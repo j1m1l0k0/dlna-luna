@@ -1,0 +1,101 @@
+[package]
+name = "dlna-luna"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "DLNA-Luna - UPnP/DLNA media server, control point and desktop application"
+license = "MIT"
+authors = ["DLNA-Luna contributors"]
+default-run = "dlna-luna"
+
+[lib]
+name = "dlna_luna"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dlna-luna"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+async-stream = "0.3"
+axum = { version = "0.8", features = ["http1", "tokio"] }
+bytes = "1.7"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6.0"
+dns-lookup = "2.0"
+eframe = "0.31"
+futures-util = "0.3"
+hostname = "0.4"
+httpdate = "1.0"
+if-addrs = "0.13"
+notify = "7.0"
+parking_lot = "0.12"
+percent-encoding = "2.3"
+quick-xml = "0.37"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "http2"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+socket2 = "0.5"
+thiserror = "2.0"
+tokio = { version = "1.40", features = [
+    "rt-multi-thread",
+    "macros",
+    "net",
+    "time",
+    "sync",
+    "fs",
+    "io-util",
+    "process",
+    "signal",
+] }
+tokio-util = { version = "0.7", features = ["io", "rt"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "registry", "chrono"] }
+url = "2.5"
+uuid = { version = "1.10", features = ["v4", "v5", "serde"] }
+
+[dev-dependencies]
+tempfile = "3.13"
+
+# Archive extraction for the automatic FFmpeg/FFprobe download.
+[target.'cfg(windows)'.dependencies]
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tray-icon = { version = "0.24", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+tar = "0.4"
+lzma-rs = "0.3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 2
+strip = "symbols"
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[[test]]
+name = "streaming_tests"
+path = "tests/streaming_tests.rs"
+
+[[test]]
+name = "content_directory_tests"
+path = "tests/content_directory_tests.rs"
+
+[[test]]
+name = "discovery_tests"
+path = "tests/discovery_tests.rs"
+
+[[test]]
+name = "network_tests"
+path = "tests/network_tests.rs"
+
+[[test]]
+name = "control_point_tests"
+path = "tests/control_point_tests.rs"
