@@ -61,6 +61,16 @@ cargo build --release
 
 The executable is written to `target/release/dlna-luna` (`dlna-luna.exe` on Windows).
 
+## Releases
+
+Pushing a version tag (`v*`) makes GitHub Actions build the Windows and Linux executables and
+publish them as a GitHub Release with generated notes:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
 ## Run
 
 ```sh
