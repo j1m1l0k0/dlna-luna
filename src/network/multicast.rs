@@ -17,7 +17,7 @@ pub fn bind_udp_reuse(addr: SocketAddr) -> io::Result<UdpSocket> {
     };
     let socket = Socket::new(domain, Type::DGRAM, Some(Protocol::UDP))?;
     socket.set_reuse_address(true)?;
-    #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos"))))]
+    #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos", target_os = "cygwin"))))]
     {
         let _ = socket.set_reuse_port(true);
     }
@@ -52,7 +52,7 @@ pub fn make_multicast_listener(
 ) -> io::Result<UdpSocket> {
     let socket = Socket::new(Domain::IPV4, Type::DGRAM, Some(Protocol::UDP))?;
     socket.set_reuse_address(true)?;
-    #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos"))))]
+    #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos", target_os = "cygwin"))))]
     {
         let _ = socket.set_reuse_port(true);
     }
@@ -93,7 +93,7 @@ pub fn make_multicast_sender_v6(interface_index: u32, hop_limit: u32) -> io::Res
 pub fn make_multicast_listener_v6(port: u16, interface_index: u32) -> io::Result<UdpSocket> {
     let socket = Socket::new(Domain::IPV6, Type::DGRAM, Some(Protocol::UDP))?;
     socket.set_reuse_address(true)?;
-    #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos"))))]
+    #[cfg(all(unix, not(any(target_os = "solaris", target_os = "illumos", target_os = "cygwin"))))]
     {
         let _ = socket.set_reuse_port(true);
     }

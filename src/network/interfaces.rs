@@ -6,7 +6,6 @@
 
 use std::collections::BTreeMap;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
-use std::process::Command;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -347,7 +346,7 @@ fn default_gateway() -> (Option<Ipv4Addr>, Option<String>) {
 fn windows_gateway() -> (Option<Ipv4Addr>, Option<String>) {
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-    let output = Command::new("route")
+    let output = std::process::Command::new("route")
         .args(["print", "-4"])
         .creation_flags(CREATE_NO_WINDOW)
         .output()
@@ -412,7 +411,7 @@ fn linux_gateway() -> (Option<Ipv4Addr>, Option<String>) {
 
 #[cfg(target_os = "macos")]
 fn macos_gateway() -> (Option<Ipv4Addr>, Option<String>) {
-    let output = Command::new("route").args(["-n", "get", "default"]).output().ok()?;
+    let output = std::process::Command::new("route").args(["-n", "get", "default"]).output().ok()?;
     let text = String::from_utf8_lossy(&output.stdout);
     let mut gateway = None;
     let mut iface = None;

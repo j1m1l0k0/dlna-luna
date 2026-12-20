@@ -3,7 +3,7 @@
 //! Avoids a native file-dialog dependency so the same code works on Windows
 //! and Linux with any desktop environment.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use eframe::egui::{self, RichText};
 
@@ -112,7 +112,7 @@ impl FolderPicker {
                     ui.horizontal_wrapped(|ui| {
                         for letter in b'A'..=b'Z' {
                             let drive = format!("{}:\\", letter as char);
-                            if Path::new(&drive).exists()
+                            if std::path::Path::new(&drive).exists()
                                 && ui.small_button(format!("{}:", letter as char)).clicked()
                             {
                                 self.navigate(PathBuf::from(&drive));
