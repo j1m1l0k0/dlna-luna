@@ -64,7 +64,7 @@ tempfile = "3.13"
 
 # Archive extraction for the automatic FFmpeg/FFprobe download.
 [target.'cfg(windows)'.dependencies]
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 tray-icon = { version = "0.24", default-features = false }
 
 [target.'cfg(unix)'.dependencies]
